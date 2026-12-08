@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050505">
+  <title>Loja | Início</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Página inicial">
+        <span class="brand-mark">S<span>.</span></span>
+        <span class="brand-name">SUA<span>LOJA</span></span>
+      </a>
+
+      <details class="menu">
+        <summary aria-label="Abrir menu"><span></span><span></span><span></span></summary>
+        <nav class="menu-panel" aria-label="Menu principal">
+          <div class="menu-heading">NAVEGAÇÃO</div>
+          <a class="menu-link active" href="#"><span>⌂</span> Início</a>
+          <a class="menu-link" href="#produtos"><span>▦</span> Produtos</a>
+          <a class="menu-link" href="#categorias"><span>◈</span> Categorias</a>
+          <a class="menu-link" href="#"><span>♡</span> Favoritos</a>
+          <a class="menu-link" href="#"><span>◷</span> Meus pedidos</a>
+          <div class="menu-divider"></div>
+          <a class="menu-link" href="#"><span>ⓘ</span> Ajuda e contato</a>
+        </nav>
+      </details>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="eyebrow">SELEÇÃO DA LOJA</p>
+        <h1>Encontre o que<br>você procura<span>.</span></h1>
+        <p class="intro-copy">Explore produtos selecionados em um só lugar.</p>
+      </section>
+
+      <form class="search" role="search" action="#">
+        <span class="search-icon" aria-hidden="true"></span>
+        <input type="search" placeholder="Buscar produtos..." aria-label="Buscar produtos">
+        <button type="submit" aria-label="Pesquisar">Buscar</button>
+      </form>
+
+      <section class="suggestions" id="categorias">
+        <div class="section-heading">
+          <h2>Explore</h2>
+          <span>ATALHOS</span>
+        </div>
+        <div class="chips">
+          <a class="chip selected" href="#produtos">Todos</a>
+          <a class="chip" href="#produtos">Mais vendidos</a>
+          <a class="chip" href="#produtos">Novidades</a>
+          <a class="chip" href="#produtos">Ofertas</a>
+          <a class="chip" href="#produtos">Acessórios</a>
+        </div>
+      </section>
+
+      <section class="products-section" id="produtos">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">VITRINE</p>
+            <h2>Produtos em destaque</h2>
+          </div>
+          <a class="see-all" href="#">Ver todos <span>↗</span></a>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card">
+            <div class="product-visual visual-one">
+              <span class="product-tag">DESTAQUE</span>
+              <div class="placeholder-art"><span class="art-icon">◉</span><small>IMAGEM DO PRODUTO</small></div>
+              <button class="favorite" aria-label="Adicionar aos favoritos">♡</button>
+            </div>
+            <div class="product-info">
+              <p class="product-category">CATEGORIA</p>
+              <h3>Nome do produto</h3>
+              <p class="price">R$ 199,90</p>
+              <p class="installments">ou 3x de R$ 66,63</p>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-visual visual-two">
+              <span class="product-tag">NOVO</span>
+              <div class="placeholder-art"><span class="art-icon">◇</span><small>IMAGEM DO PRODUTO</small></div>
+              <button class="favorite" aria-label="Adicionar aos favoritos">♡</button>
+            </div>
+            <div class="product-info">
+              <p class="product-category">CATEGORIA</p>
+              <h3>Nome do produto</h3>
+              <p class="price">R$ 249,90</p>
+              <p class="installments">ou 3x de R$ 83,30</p>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-visual visual-three">
+              <div class="placeholder-art"><span class="art-icon">⌁</span><small>IMAGEM DO PRODUTO</small></div>
+              <button class="favorite" aria-label="Adicionar aos favoritos">♡</button>
+            </div>
+            <div class="product-info">
+              <p class="product-category">CATEGORIA</p>
+              <h3>Nome do produto</h3>
+              <p class="price">R$ 89,90</p>
+              <p class="installments">ou 2x de R$ 44,95</p>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-visual visual-four">
+              <span class="product-tag">OFERTA</span>
+              <div class="placeholder-art"><span class="art-icon">✳</span><small>IMAGEM DO PRODUTO</small></div>
+              <button class="favorite" aria-label="Adicionar aos favoritos">♡</button>
+            </div>
+            <div class="product-info">
+              <p class="product-category">CATEGORIA</p>
+              <h3>Nome do produto</h3>
+              <p class="price">R$ 129,90</p>
+              <p class="installments">ou 2x de R$ 64,95</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="wide-banner">
+        <div>
+          <p class="eyebrow">NOVIDADES</p>
+          <h2>Descubra algo<br>novo hoje<span>.</span></h2>
+          <p>Uma vitrine simples, feita para encontrar rápido.</p>
+        </div>
+        <span class="banner-symbol">↗</span>
+      </section>
+    </main>
+
+    <footer>
+      <span class="footer-brand">SUALOJA<span>.</span></span>
+      <p>© 2026 Sua Loja. Todos os direitos reservados.</p>
+    </footer>
+  </div>
+</body>
+</html>
