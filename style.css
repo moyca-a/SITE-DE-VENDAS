@@ -394,3 +394,66 @@ footer > span { font-family: 'Playfair Display', serif; font-style: italic; }
   .store-intro img { animation-duration: .01ms; }
   .store-intro.is-leaving { animation-duration: .01ms; }
 }
+
+
+/* Correção da intro: camada independente, sem participar do layout da loja. */
+html {
+  width: 100%;
+  min-width: 0;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  width: 100%;
+  min-width: 0;
+  overflow-x: clip;
+}
+body > #store-intro {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100svh !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 24px !important;
+  display: grid !important;
+  place-items: center !important;
+  overflow: hidden !important;
+  contain: strict;
+  isolation: isolate;
+  z-index: 10000 !important;
+  background: #fffefa !important;
+  pointer-events: auto;
+}
+body > #store-intro img {
+  display: block !important;
+  width: min(440px, 76vw) !important;
+  max-width: calc(100vw - 48px) !important;
+  height: auto !important;
+  max-height: 46svh !important;
+  margin: 0 !important;
+  object-fit: contain !important;
+  animation: auraIntroLogo 1.35s cubic-bezier(.22,.7,.25,1) both !important;
+}
+body > #store-intro.is-leaving {
+  animation: auraIntroCurtain .65s ease forwards !important;
+  pointer-events: none;
+}
+@keyframes auraIntroLogo {
+  0% { opacity: 0; transform: translate3d(0, 22px, 0) scale(.97); }
+  22% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  72% { opacity: 1; transform: translate3d(0, -10px, 0) scale(1); }
+  100% { opacity: 0; transform: translate3d(0, -48px, 0) scale(.98); }
+}
+@keyframes auraIntroCurtain {
+  to { opacity: 0; visibility: hidden; }
+}
+@media (max-width: 760px) {
+  body > #store-intro { padding: 20px !important; }
+  body > #store-intro img { width: min(390px, 78vw) !important; max-height: 42svh !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body > #store-intro img { animation-duration: .01ms !important; }
+  body > #store-intro.is-leaving { animation-duration: .01ms !important; }
+}

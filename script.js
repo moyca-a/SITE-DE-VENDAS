@@ -241,15 +241,30 @@
   updateAccountState(null);
   updateFloatingControls();
 
-  // Abertura: logo centralizada, sobe e revela a vitrine.
+  // Intro isolada: aparece sobre a loja e nunca altera o tamanho do conteúdo.
   if (intro) {
-    const finishIntro = () => intro.classList.add('is-leaving');
-    window.addEventListener('load', () => window.setTimeout(finishIntro, 650), { once: true });
+    let introFinished = false;
+    const removeIntro = () => {
+      if (introFinished) return;
+      introFinished = true;
+      intro.remove();
+    };
+    const finishIntro = () => {
+      if (introFinished || intro.classList.contains('is-leaving')) return;
+      intro.classList.add('is-leaving');
+      window.setTimeout(removeIntro, 750);
+    };
+
     intro.addEventListener('animationend', event => {
-      if (event.animationName === 'introCurtain') intro.remove();
+      if (event.target === intro && event.animationName === 'auraIntroCurtain') {
+        removeIntro();
+      }
     });
-    // Fallback para conexões lentas ou eventos de carregamento já concluídos.
-    if (document.readyState === 'complete') window.setTimeout(finishIntro, 650);
-    window.setTimeout(() => intro.remove(), 2400);
+
+    // Não depende do evento load: imagens externas ou fontes lentas não
+    // podem deixar a abertura presa sobre a página.
+    window.setTimeout(finishIntro, 1450);
+    // Segurança extra caso alguma animação seja interrompida pelo navegador.
+    window.setTimeout(removeIntro, 3200);
   }
 })();
