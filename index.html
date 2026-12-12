@@ -20,52 +20,28 @@
       </a>
 
       <nav class="main-nav" aria-label="Navegação principal">
-        <a class="nav-link active" href="#">Início</a>
-        <a class="nav-link" href="#produtos">Produtos</a>
-        <a class="nav-link" href="#compras">Compras</a>
+        <a class="nav-link active" href="#" data-store-home>Início</a>
       </nav>
 
       <div class="header-actions">
-        <a class="cart-link" href="#compras" aria-label="Compras">
-          <span class="cart-icon" aria-hidden="true">▢</span>
-          <span>Compras</span>
-        </a>
-        <div class="account-wrap">
-          <button class="account-button" id="account-toggle" type="button" aria-expanded="false" aria-controls="account-menu">
-            <span class="account-icon" aria-hidden="true">♙</span>
-            <span>Conta</span>
-            <span class="chevron" aria-hidden="true">⌄</span>
-          </button>
-          <div class="account-menu" id="account-menu" hidden>
-            <p class="menu-kicker">ÁREA DO CLIENTE</p>
-            <div id="signed-out-options">
-              <button class="account-menu-item" type="button" data-auth-open="login">Entrar na conta <span>→</span></button>
-              <button class="account-menu-item" type="button" data-auth-open="signup">Criar uma conta <span>→</span></button>
-            </div>
-            <div id="signed-in-options" hidden>
-              <p class="signed-user" id="signed-user-email"></p>
-              <button class="account-menu-item logout-item" id="logout-open" type="button">Sair da conta <span>↗</span></button>
-            </div>
-          </div>
-        </div>
+        <button class="account-button" id="account-toggle" type="button" aria-label="Abrir minha conta">
+          <span class="account-icon" aria-hidden="true">♙</span>
+          <span>Conta</span>
+          <span class="chevron" aria-hidden="true">⌄</span>
+        </button>
       </div>
 
-      <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button>
+            <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button>
     </header>
 
     <nav class="mobile-nav" id="mobile-nav" hidden aria-label="Navegação móvel">
-      <a href="#">Início</a>
-      <a href="#produtos">Produtos</a>
-      <a href="#compras">Compras</a>
+      <a href="#" data-store-home>Início</a>
+      <button type="button" data-open-account>Conta</button>
     </nav>
 
     <main>
       <section class="store-heading">
-        <div>
-          <p class="eyebrow">AURA BELLA</p>
-          <h1>Escolhas que combinam <span>com você.</span></h1>
-          <p class="store-copy">Encontre seus favoritos em uma experiência de compra simples e elegante.</p>
-        </div>
+        <div class="store-heading-spacer" aria-hidden="true"></div>
         <form class="search" role="search" id="product-search">
           <button class="search-toggle" id="search-toggle" type="button" aria-label="Abrir pesquisa" aria-expanded="false">
             <span class="search-icon" aria-hidden="true"></span>
@@ -154,41 +130,34 @@
         <p class="empty-search" id="empty-search" hidden>Nenhum produto encontrado com esse nome.</p>
       </section>
 
-      <section class="shopping-note" id="compras">
-        <div>
-          <p class="eyebrow">SUA EXPERIÊNCIA</p>
-          <h2>Comprar com tranquilidade.</h2>
-          <p>Em breve, acompanhe seus pedidos e suas compras diretamente pela sua conta.</p>
-        </div>
-        <span class="note-mark" aria-hidden="true">AB</span>
       </section>
     </main>
 
-    <footer>
-      <a class="footer-brand" href="#">AURA BELLA</a>
+    <footer class="store-footer">
       <p>© 2026 Aura Bella. Todos os direitos reservados.</p>
-      <span>absolutamente você</span>
     </footer>
   </div>
 
-  <div class="modal-backdrop" id="auth-modal" hidden>
-    <section class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
-      <button class="modal-close" type="button" data-modal-close aria-label="Fechar">×</button>
+  <main class="account-page" id="account-page" hidden>
+    <div class="account-page-top">
+      <button class="back-to-store" id="back-to-store" type="button">← Voltar à loja</button>
+      <a class="account-page-brand" href="#" data-store-home>
+        <img src="aura-bella-logo.jpg" alt="Aura Bella, absolutamente você">
+      </a>
+    </div>
+    <section class="account-auth-panel" id="account-auth-panel">
       <p class="eyebrow">AURA BELLA / CONTA</p>
-      <h2 id="auth-title">Bem-vindo(a).</h2>
+      <h1 id="auth-title">Bem-vindo(a).</h1>
       <p class="auth-intro" id="auth-intro">Entre para acessar sua conta.</p>
-
       <div class="auth-tabs">
         <button type="button" class="auth-tab active" data-auth-tab="login">Entrar</button>
         <button type="button" class="auth-tab" data-auth-tab="signup">Cadastrar</button>
       </div>
-
       <button class="google-button" id="google-auth" type="button">
-        <span class="google-g" aria-hidden="true">G</span>
+        <span class="google-g" aria-hidden="true"><span>G</span></span>
         Continuar com Google
       </button>
       <div class="or-divider"><span>ou</span></div>
-
       <form id="email-auth-form">
         <label for="auth-email">E-mail</label>
         <input id="auth-email" name="email" type="email" autocomplete="email" placeholder="seuemail@exemplo.com" required>
@@ -196,20 +165,31 @@
         <input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="6" placeholder="Mínimo de 6 caracteres" required>
         <button class="auth-submit" id="auth-submit" type="submit">Entrar com e-mail</button>
       </form>
-      <p class="auth-feedback" id="auth-feedback" role="status">A conexão com o Supabase será configurada na próxima etapa.</p>
+      <p class="auth-feedback" id="auth-feedback" role="status">O acesso será ativado quando a autenticação for conectada.</p>
     </section>
-  </div>
-
-  <div class="modal-backdrop confirm-backdrop" id="logout-modal" hidden>
-    <section class="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="logout-title">
-      <div class="confirm-icon">!</div>
-      <h2 id="logout-title">Sair da sua conta?</h2>
-      <p>Tem certeza de que deseja sair da sua conta Aura Bella neste dispositivo?</p>
-      <div class="confirm-actions">
-        <button class="cancel-button" type="button" data-logout-cancel>Cancelar</button>
-        <button class="confirm-logout-button" id="logout-confirm" type="button">Sair da conta</button>
+    <section class="account-dashboard" id="account-dashboard" hidden>
+      <p class="eyebrow">AURA BELLA / MINHA CONTA</p>
+      <h1>Bem-vindo(a).</h1>
+      <p class="dashboard-email" id="dashboard-email"></p>
+      <div class="account-options">
+        <button class="account-option" type="button" data-account-section="history">
+          <span class="account-option-icon">▤</span>
+          <span><strong>Histórico de compras</strong><small>Acompanhe seus pedidos e compras.</small></span>
+          <span class="option-arrow">→</span>
+        </button>
+        <button class="account-option" type="button" data-account-section="products">
+          <span class="account-option-icon">◇</span>
+          <span><strong>Meus produtos</strong><small>Consulte seus produtos e itens salvos.</small></span>
+          <span class="option-arrow">→</span>
+        </button>
+        <button class="account-option" type="button" data-account-section="settings">
+          <span class="account-option-icon">⚙</span>
+          <span><strong>Configurações</strong><small>Gerencie os dados da sua conta.</small></span>
+          <span class="option-arrow">→</span>
+        </button>
       </div>
+      <p class="dashboard-feedback" id="dashboard-feedback" role="status"></p>
+      <button class="dashboard-logout" id="logout-confirm" type="button">Sair da conta</button>
     </section>
-  </div>
+  </main>
 </body>
-</html>

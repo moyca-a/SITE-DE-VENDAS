@@ -1,59 +1,74 @@
 (() => {
   const accountToggle = document.getElementById('account-toggle');
-  const accountMenu = document.getElementById('account-menu');
-  const authModal = document.getElementById('auth-modal');
-  const logoutModal = document.getElementById('logout-modal');
+  const accountPage = document.getElementById('account-page');
+  const storeMain = document.querySelector('body > .page-shell main');
+  const storeFooter = document.querySelector('.store-footer');
+  const authPanel = document.getElementById('account-auth-panel');
+  const dashboard = document.getElementById('account-dashboard');
   const authFeedback = document.getElementById('auth-feedback');
   const authTitle = document.getElementById('auth-title');
   const authIntro = document.getElementById('auth-intro');
   const authSubmit = document.getElementById('auth-submit');
   const authPassword = document.getElementById('auth-password');
   const authForm = document.getElementById('email-auth-form');
-  const signedOutOptions = document.getElementById('signed-out-options');
-  const signedInOptions = document.getElementById('signed-in-options');
-  const signedUserEmail = document.getElementById('signed-user-email');
   const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
   const mobileNav = document.getElementById('mobile-nav');
   const searchForm = document.getElementById('product-search');
   const searchToggle = document.getElementById('search-toggle');
   const searchInput = document.getElementById('search-input');
+  const searchSubmit = document.getElementById('search-submit');
   let authMode = 'login';
   let currentUser = null;
 
-  function closeAccountMenu() {
-    accountMenu.hidden = true;
-    accountToggle.setAttribute('aria-expanded', 'false');
+  function showStore() {
+    accountPage.hidden = true;
+    storeMain.hidden = false;
+    storeFooter.hidden = false;
+    document.body.classList.remove('account-view');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
-  function openAuth(mode) {
-    authMode = mode;
-    updateAuthMode();
-    closeAccountMenu();
-    authModal.hidden = false;
-    document.body.style.overflow = 'hidden';
-    document.getElementById('auth-email').focus();
+
+  function showAccount() {
+    accountPage.hidden = false;
+    storeMain.hidden = true;
+    storeFooter.hidden = true;
+    document.body.classList.add('account-view');
+    mobileNav.hidden = true;
+    mobileMenuToggle.setAttribute('aria-expanded', 'false');
+    mobileMenuToggle.textContent = '☰';
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    renderAccount();
   }
-  function closeModal(modal) {
-    modal.hidden = true;
-    if (authModal.hidden && logoutModal.hidden) document.body.style.overflow = '';
+
+  function renderAccount() {
+    const signedIn = Boolean(currentUser);
+    authPanel.hidden = signedIn;
+    dashboard.hidden = !signedIn;
+    if (signedIn) {
+      document.getElementById('dashboard-email').textContent = currentUser.email || '';
+    } else {
+      document.getElementById('auth-email').focus({ preventScroll: true });
+    }
   }
+
   function updateAuthMode() {
     const signup = authMode === 'signup';
     document.querySelectorAll('[data-auth-tab]').forEach(tab => {
       tab.classList.toggle('active', tab.dataset.authTab === authMode);
     });
     authTitle.textContent = signup ? 'Crie sua conta.' : 'Bem-vindo(a).';
-    authIntro.textContent = signup ? 'Cadastre-se para acompanhar suas compras.' : 'Entre para acessar sua conta.';
+    authIntro.textContent = signup
+      ? 'Cadastre-se para acompanhar suas compras.'
+      : 'Entre para acessar sua conta.';
     authSubmit.textContent = signup ? 'Criar conta com e-mail' : 'Entrar com e-mail';
     authPassword.autocomplete = signup ? 'new-password' : 'current-password';
-    authFeedback.textContent = 'A conexão com o Supabase será configurada na próxima etapa.';
+    authFeedback.textContent = 'O acesso será ativado quando a autenticação for conectada.';
   }
+
   function updateAccountState(user) {
     currentUser = user || null;
-    const signedIn = Boolean(currentUser);
-    signedOutOptions.hidden = signedIn;
-    signedInOptions.hidden = !signedIn;
-    signedUserEmail.textContent = currentUser?.email || '';
-    accountToggle.classList.toggle('is-signed-in', signedIn);
+    accountToggle.classList.toggle('is-signed-in', Boolean(currentUser));
+    if (!accountPage.hidden) renderAccount();
   }
 
   function openSearch() {
@@ -61,97 +76,103 @@
     searchToggle.setAttribute('aria-expanded', 'true');
     searchToggle.setAttribute('aria-label', 'Fechar pesquisa');
     searchInput.tabIndex = 0;
-    document.getElementById('search-submit').tabIndex = 0;
+    searchSubmit.tabIndex = 0;
     window.setTimeout(() => searchInput.focus(), 170);
   }
+
   function closeSearch() {
     if (!searchForm.classList.contains('is-open')) return;
     searchForm.classList.remove('is-open');
     searchToggle.setAttribute('aria-expanded', 'false');
     searchToggle.setAttribute('aria-label', 'Abrir pesquisa');
     searchInput.tabIndex = -1;
-    document.getElementById('search-submit').tabIndex = -1;
+    searchSubmit.tabIndex = -1;
     searchToggle.focus({ preventScroll: true });
   }
+
   searchToggle.addEventListener('click', () => {
-    if (searchForm.classList.contains('is-open')) {
-      closeSearch();
-    } else {
-      openSearch();
-    }
+    if (searchForm.classList.contains('is-open')) closeSearch();
+    else openSearch();
   });
+
   document.addEventListener('pointerdown', event => {
     if (searchForm.classList.contains('is-open') && !searchForm.contains(event.target)) {
       closeSearch();
     }
   });
+
   searchInput.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
       searchInput.value = '';
       closeSearch();
     }
   });
+
   searchInput.addEventListener('blur', () => {
-    // O clique no botão Buscar deve continuar funcionando.
     window.setTimeout(() => {
       if (searchForm.classList.contains('is-open') &&
           !searchForm.contains(document.activeElement)) closeSearch();
     }, 120);
   });
 
-  accountToggle.addEventListener('click', () => {
-    const willOpen = accountMenu.hidden;
-    accountMenu.hidden = !willOpen;
-    accountToggle.setAttribute('aria-expanded', String(willOpen));
-  });
-  document.addEventListener('click', event => {
-    if (!event.target.closest('.account-wrap')) closeAccountMenu();
-  });
-  document.querySelectorAll('[data-auth-open]').forEach(button => {
-    button.addEventListener('click', () => openAuth(button.dataset.authOpen));
-  });
+  // A lupa permanece no fluxo original até a pessoa rolar; depois acompanha a tela.
+  function updateFloatingSearch() {
+    if (!searchForm || accountPage.hidden) return;
+    const threshold = 180;
+    searchForm.classList.toggle('is-floating', window.scrollY > threshold);
+  }
+  window.addEventListener('scroll', updateFloatingSearch, { passive: true });
+  window.addEventListener('resize', updateFloatingSearch);
+
+  accountToggle.addEventListener('click', showAccount);
+  document.querySelectorAll('[data-open-account]').forEach(button =>
+    button.addEventListener('click', showAccount)
+  );
+  document.querySelectorAll('[data-store-home], #back-to-store').forEach(link =>
+    link.addEventListener('click', event => {
+      event.preventDefault();
+      showStore();
+    })
+  );
+
   document.querySelectorAll('[data-auth-tab]').forEach(tab => {
     tab.addEventListener('click', () => {
       authMode = tab.dataset.authTab;
       updateAuthMode();
     });
   });
-  document.querySelectorAll('[data-modal-close]').forEach(button => {
-    button.addEventListener('click', () => closeModal(authModal));
-  });
-  authModal.addEventListener('click', event => {
-    if (event.target === authModal) closeModal(authModal);
-  });
+
   document.getElementById('google-auth').addEventListener('click', () => {
-    authFeedback.textContent = 'O acesso com Google ficará disponível depois de conectar e configurar o provedor Google no Supabase.';
-  });
-  authForm.addEventListener('submit', event => {
-    event.preventDefault();
-    authFeedback.textContent = 'A tela está preparada. Na próxima etapa vamos conectar este formulário ao Supabase para ativar o cadastro e o login.';
+    authFeedback.textContent = 'O acesso com Google será ativado quando o provedor Google for conectado.';
   });
 
-  document.getElementById('logout-open').addEventListener('click', () => {
-    closeAccountMenu();
-    logoutModal.hidden = false;
-    document.body.style.overflow = 'hidden';
+  authForm.addEventListener('submit', event => {
+    event.preventDefault();
+    authFeedback.textContent = 'A tela está preparada. Para ativar o login e o cadastro, precisamos conectar a autenticação.';
   });
-  document.querySelectorAll('[data-logout-cancel]').forEach(button => {
-    button.addEventListener('click', () => closeModal(logoutModal));
-  });
-  logoutModal.addEventListener('click', event => {
-    if (event.target === logoutModal) closeModal(logoutModal);
-  });
+
   document.getElementById('logout-confirm').addEventListener('click', async () => {
-    // O signOut real será ligado ao Supabase na próxima etapa.
     if (window.auraBellaSupabase?.auth) {
       const { error } = await window.auraBellaSupabase.auth.signOut();
       if (error) {
-        authFeedback.textContent = error.message;
+        document.getElementById('dashboard-feedback').textContent = error.message;
         return;
       }
     }
     updateAccountState(null);
-    closeModal(logoutModal);
+    authMode = 'login';
+    updateAuthMode();
+  });
+
+  document.querySelectorAll('[data-account-section]').forEach(button => {
+    button.addEventListener('click', () => {
+      const labels = {
+        history: 'O histórico de compras aparecerá aqui quando os pedidos estiverem conectados.',
+        products: 'Seus produtos aparecerão aqui quando o catálogo da conta estiver configurado.',
+        settings: 'As configurações da conta estarão disponíveis nesta área.'
+      };
+      document.getElementById('dashboard-feedback').textContent = labels[button.dataset.accountSection];
+    });
   });
 
   mobileMenuToggle.addEventListener('click', () => {
@@ -160,6 +181,7 @@
     mobileMenuToggle.setAttribute('aria-expanded', String(open));
     mobileMenuToggle.textContent = open ? '×' : '☰';
   });
+
   mobileNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
     mobileNav.hidden = true;
     mobileMenuToggle.setAttribute('aria-expanded', 'false');
@@ -173,20 +195,23 @@
       button.setAttribute('aria-label', active ? 'Remover dos favoritos' : 'Adicionar aos favoritos');
     });
   });
+
   searchForm.addEventListener('submit', event => {
     event.preventDefault();
     const term = searchInput.value.trim().toLocaleLowerCase('pt-BR');
     let visible = 0;
     document.querySelectorAll('.product-card').forEach(card => {
-      const match = !term || card.innerText.toLocaleLowerCase('pt-BR').includes(term) || card.dataset.productName.toLocaleLowerCase('pt-BR').includes(term);
+      const match = !term ||
+        card.innerText.toLocaleLowerCase('pt-BR').includes(term) ||
+        card.dataset.productName.toLocaleLowerCase('pt-BR').includes(term);
       card.hidden = !match;
       if (match) visible++;
     });
     document.getElementById('empty-search').hidden = visible > 0;
   });
 
-  // Ponto de integração para a próxima etapa com Supabase Auth.
   window.setAuraBellaUser = updateAccountState;
   window.auraBellaAuthMode = () => authMode;
   updateAccountState(null);
+  updateFloatingSearch();
 })();
