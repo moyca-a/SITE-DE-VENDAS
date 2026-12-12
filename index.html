@@ -13,9 +13,12 @@
   <script src="script.js" defer></script>
 </head>
 <body>
+  <div class="store-intro" id="store-intro" aria-label="Aura Bella">
+    <img src="aura-bella-logo.jpg" alt="Aura Bella, absolutamente você">
+  </div>
   <div class="page-shell">
     <header class="topbar">
-      <a class="brand" href="#" data-store-home aria-label="Aura Bella, página inicial">
+      <a class="brand" href="#" aria-label="Aura Bella, página inicial">
         <img src="aura-bella-logo.jpg" alt="Aura Bella, absolutamente você">
       </a>
 
@@ -34,9 +37,10 @@
             <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button>
     </header>
 
-    <nav class="mobile-nav" id="mobile-nav" hidden aria-label="Navegação móvel">
-      <a href="#" data-store-home>Início</a>
-      <button type="button" data-open-account>Conta</button>
+    <nav class="mobile-nav" id="mobile-nav" hidden aria-label="Menu da loja">
+      <button type="button" data-menu-section="purchases"><span aria-hidden="true">▣</span>Minhas compras</button>
+      <button type="button" data-menu-section="history"><span aria-hidden="true">▤</span>Histórico de compras</button>
+      <button type="button" data-menu-section="settings"><span aria-hidden="true">⚙</span>Configurações</button>
     </nav>
 
     <main>
@@ -128,8 +132,6 @@
           </article>
         </div>
         <p class="empty-search" id="empty-search" hidden>Nenhum produto encontrado com esse nome.</p>
-      </section>
-
       </section>
     </main>
 

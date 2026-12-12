@@ -1,7 +1,8 @@
 (() => {
+  const intro = document.getElementById('store-intro');
   const accountToggle = document.getElementById('account-toggle');
   const accountPage = document.getElementById('account-page');
-  const storeMain = document.querySelector('.page-shell > main');
+  const storeMain = document.querySelector('body > .page-shell main');
   const storeFooter = document.querySelector('.store-footer');
   const authPanel = document.getElementById('account-auth-panel');
   const dashboard = document.getElementById('account-dashboard');
@@ -29,20 +30,19 @@
   }
 
   function showStore() {
-    if (accountPage) accountPage.hidden = true;
-    if (storeMain) storeMain.hidden = false;
-    if (storeFooter) storeFooter.hidden = false;
+    accountPage.hidden = true;
+    storeMain.hidden = false;
+    storeFooter.hidden = false;
     document.body.classList.remove('account-view');
     closeMobileMenu();
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    updateFloatingSearch();
+    updateFloatingControls();
   }
 
   function showAccount() {
-    if (!accountPage || !storeMain) return;
     accountPage.hidden = false;
     storeMain.hidden = true;
-    if (storeFooter) storeFooter.hidden = true;
+    storeFooter.hidden = true;
     document.body.classList.add('account-view');
     closeMobileMenu();
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -56,7 +56,7 @@
     if (signedIn) {
       document.getElementById('dashboard-email').textContent = currentUser.email || '';
     } else {
-      document.getElementById('auth-email')?.focus({ preventScroll: true });
+      document.getElementById('auth-email').focus({ preventScroll: true });
     }
   }
 
@@ -124,19 +124,17 @@
     }, 120);
   });
 
-  // A lupa permanece no fluxo original até a pessoa rolar; depois acompanha a tela.
-  function updateFloatingSearch() {
+  // A lupa e o menu passam a acompanhar a tela durante a rolagem.
+  function updateFloatingControls() {
     if (!searchForm || accountPage.hidden) return;
-    const threshold = 180;
-    searchForm.classList.toggle('is-floating', window.scrollY > threshold);
+    const floating = window.scrollY > 70;
+    searchForm.classList.toggle('is-floating', floating);
+    if (mobileMenuToggle) mobileMenuToggle.classList.toggle('is-floating', floating);
   }
-  window.addEventListener('scroll', updateFloatingSearch, { passive: true });
-  window.addEventListener('resize', updateFloatingSearch);
+  window.addEventListener('scroll', updateFloatingControls, { passive: true });
+  window.addEventListener('resize', updateFloatingControls);
 
-  if (accountToggle) accountToggle.addEventListener('click', showAccount);
-  document.querySelectorAll('[data-open-account]').forEach(button =>
-    button.addEventListener('click', showAccount)
-  );
+  accountToggle.addEventListener('click', showAccount);
   document.querySelectorAll('[data-store-home], #back-to-store').forEach(link =>
     link.addEventListener('click', event => {
       event.preventDefault();
@@ -193,14 +191,28 @@
       mobileMenuToggle.textContent = open ? '×' : '☰';
     });
 
-    mobileNav.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', closeMobileMenu);
-    });
-
-    mobileNav.querySelectorAll('[data-open-account]').forEach(button => {
-      button.addEventListener('click', showAccount);
+    document.addEventListener('pointerdown', event => {
+      if (!mobileNav.hidden && !mobileNav.contains(event.target) && !mobileMenuToggle.contains(event.target)) {
+        closeMobileMenu();
+      }
     });
   }
+
+  document.querySelectorAll('[data-menu-section]').forEach(button => {
+    button.addEventListener('click', () => {
+      const section = button.dataset.menuSection;
+      closeMobileMenu();
+      showAccount();
+      const feedback = document.getElementById('dashboard-feedback');
+      const messages = {
+        purchases: 'Aqui ficará a área para acompanhar suas compras.',
+        history: 'Aqui ficará o histórico completo dos seus pedidos.',
+        settings: 'Aqui ficarão as configurações e os dados da sua conta.'
+      };
+      if (currentUser) feedback.textContent = messages[section];
+      else authFeedback.textContent = 'Entre na sua conta para acessar esta área.';
+    });
+  });
 
   document.querySelectorAll('.favorite').forEach(button => {
     button.addEventListener('click', () => {
@@ -227,5 +239,17 @@
   window.setAuraBellaUser = updateAccountState;
   window.auraBellaAuthMode = () => authMode;
   updateAccountState(null);
-  updateFloatingSearch();
+  updateFloatingControls();
+
+  // Abertura: logo centralizada, sobe e revela a vitrine.
+  if (intro) {
+    const finishIntro = () => intro.classList.add('is-leaving');
+    window.addEventListener('load', () => window.setTimeout(finishIntro, 650), { once: true });
+    intro.addEventListener('animationend', event => {
+      if (event.animationName === 'introCurtain') intro.remove();
+    });
+    // Fallback para conexões lentas ou eventos de carregamento já concluídos.
+    if (document.readyState === 'complete') window.setTimeout(finishIntro, 650);
+    window.setTimeout(() => intro.remove(), 2400);
+  }
 })();

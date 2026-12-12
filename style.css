@@ -314,3 +314,83 @@ footer > span { font-family: 'Playfair Display', serif; font-style: italic; }
   .account-auth-panel, .account-dashboard { margin-top: 28px; padding: 27px 21px; }
 }
 @media (max-width: 370px) { .account-button { padding: 9px; } }
+
+
+/* Intro de abertura da Aura Bella */
+.store-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  opacity: 1;
+}
+.store-intro img {
+  display: block;
+  width: min(260px, 58vw);
+  max-height: 42vh;
+  object-fit: contain;
+  animation: introLogoRise 1.15s cubic-bezier(.55,.05,.25,1) .35s both;
+}
+.store-intro.is-leaving { animation: introCurtain .75s ease forwards; }
+@keyframes introLogoRise {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  65% { transform: translateY(-38px) scale(.96); opacity: 1; }
+  100% { transform: translateY(-115px) scale(.9); opacity: 0; }
+}
+@keyframes introCurtain {
+  to { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+
+/* Controles fixos que acompanham a rolagem */
+.search.is-floating { top: 14px; right: max(76px, calc((100vw - 1180px) / 2 + 28px)); }
+.mobile-menu-toggle.is-floating {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 31;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--paper);
+  color: var(--gold-dark);
+  box-shadow: 0 8px 26px rgba(57, 43, 18, .13);
+}
+.mobile-nav {
+  position: fixed;
+  top: 68px;
+  right: 14px;
+  z-index: 30;
+  width: min(280px, calc(100vw - 28px));
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 14px 35px rgba(57, 43, 18, .16);
+}
+.mobile-nav button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 12px;
+  border: 0;
+  border-bottom: 1px solid #f0eadf;
+  background: transparent;
+  color: #625b4e;
+  text-align: left;
+  font-size: 12px;
+}
+.mobile-nav button:last-child { border-bottom: 0; }
+.mobile-nav button span { width: 22px; color: var(--gold-dark); font-size: 17px; text-align: center; }
+.mobile-nav button:hover { background: #f8f3e9; }
+@media (max-width: 760px) {
+  .search.is-floating { top: 14px; right: 68px; }
+  .search.is-floating.is-open { width: min(390px, calc(100vw - 82px)); }
+  .mobile-menu-toggle.is-floating { top: 14px; right: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .store-intro img { animation-duration: .01ms; }
+  .store-intro.is-leaving { animation-duration: .01ms; }
+}
