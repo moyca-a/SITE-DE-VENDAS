@@ -3,236 +3,213 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#fffdf8">
-  <meta name="description" content="Aura Bella | absolutamente você">
-  <title>Aura Bella | absolutamente você</title>
+  <meta name="theme-color" content="#17140e">
+  <meta name="description" content="Aura Bella: uma experiência de compras elegante e simples.">
+  <title>Aura Bella | Loja</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <div class="splash" aria-label="Aura Bella">
-    <img src="aura-bella-logo.jpg" alt="Aura Bella, absolutamente você">
-  </div>
-
-  <div class="site">
+  <div class="page-shell">
     <header class="topbar">
-      <button class="icon-button menu-button" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <a class="header-brand" href="#" aria-label="Aura Bella, página inicial">
-        <img src="aura-bella-logo.jpg" alt="Aura Bella">
+      <a class="brand" href="#" aria-label="Aura Bella, página inicial">
+        <img src="aura-bella-logo.jpg" alt="Aura Bella, absolutamente você">
       </a>
-      <div class="header-spacer"></div>
-      <button class="icon-button compact-search" id="searchToggle" aria-label="Abrir pesquisa">
-        <span class="search-glass"></span>
-      </button>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a class="nav-link active" href="#">Início</a>
+        <a class="nav-link" href="#produtos">Produtos</a>
+        <a class="nav-link" href="#compras">Compras</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="cart-link" href="#compras" aria-label="Compras">
+          <span class="cart-icon" aria-hidden="true">▢</span>
+          <span>Compras</span>
+        </a>
+        <div class="account-wrap">
+          <button class="account-button" id="account-toggle" type="button" aria-expanded="false" aria-controls="account-menu">
+            <span class="account-icon" aria-hidden="true">♙</span>
+            <span>Conta</span>
+            <span class="chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div class="account-menu" id="account-menu" hidden>
+            <p class="menu-kicker">ÁREA DO CLIENTE</p>
+            <div id="signed-out-options">
+              <button class="account-menu-item" type="button" data-auth-open="login">Entrar na conta <span>→</span></button>
+              <button class="account-menu-item" type="button" data-auth-open="signup">Criar uma conta <span>→</span></button>
+            </div>
+            <div id="signed-in-options" hidden>
+              <p class="signed-user" id="signed-user-email"></p>
+              <button class="account-menu-item logout-item" id="logout-open" type="button">Sair da conta <span>↗</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button>
     </header>
 
-    <div class="drawer-backdrop" id="drawerBackdrop"></div>
-    <aside class="sidebar" id="sidebar" aria-label="Menu lateral">
-      <div class="sidebar-top">
-        <span>NAVEGAÇÃO</span>
-        <button class="close-drawer" id="closeDrawer" aria-label="Fechar menu">×</button>
-      </div>
-      <a class="side-link active" href="#"><span>⌂</span> Início</a>
-      <a class="side-link" href="#produtos"><span>▤</span> Produtos</a>
-      <a class="side-link" href="#categorias"><span>◇</span> Categorias</a>
-      <a class="side-link" href="#"><span>♡</span> Favoritos</a>
-      <a class="side-link" href="#"><span>◷</span> Meus pedidos</a>
-      <div class="side-divider"></div>
-      <a class="side-link" href="#"><span>ⓘ</span> Ajuda e contato</a>
-    </aside>
+    <nav class="mobile-nav" id="mobile-nav" hidden aria-label="Navegação móvel">
+      <a href="#">Início</a>
+      <a href="#produtos">Produtos</a>
+      <a href="#compras">Compras</a>
+    </nav>
 
-    <main class="page-shell">
-      <section class="hero">
-        <p class="eyebrow">AURA BELLA</p>
-        <h1>Encontre o que combina<br>com <em>você.</em></h1>
-        <p class="hero-copy">Uma seleção especial, feita para destacar sua essência.</p>
-      </section>
-
-      <section class="search-area" id="searchArea">
-        <form class="search" id="searchForm" role="search">
-          <span class="search-glass"></span>
-          <input id="searchInput" type="search" placeholder="O que você está procurando?" aria-label="Buscar produtos">
-          <button type="submit">Buscar</button>
+    <main>
+      <section class="store-heading">
+        <div>
+          <p class="eyebrow">AURA BELLA</p>
+          <h1>Escolhas que combinam <span>com você.</span></h1>
+          <p class="store-copy">Encontre seus favoritos em uma experiência de compra simples e elegante.</p>
+        </div>
+        <form class="search" role="search" id="product-search">
+          <button class="search-toggle" id="search-toggle" type="button" aria-label="Abrir pesquisa" aria-expanded="false">
+            <span class="search-icon" aria-hidden="true"></span>
+          </button>
+          <input id="search-input" type="search" placeholder="Buscar produtos..." aria-label="Buscar produtos" tabindex="-1">
+          <button class="search-submit" id="search-submit" type="submit" tabindex="-1">Buscar</button>
         </form>
-        <div class="search-suggestions" id="searchSuggestions">
-          <span>Em alta:</span>
-          <button type="button" data-search="Novidades">Novidades</button>
-          <button type="button" data-search="Mais vendidos">Mais vendidos</button>
-          <button type="button" data-search="Ofertas">Ofertas</button>
-          <button type="button" data-search="Acessórios">Acessórios</button>
-        </div>
       </section>
 
-      <section class="categories" id="categorias">
-        <div class="section-heading">
-          <div><p class="eyebrow">EXPLORE</p><h2>Compre por categoria</h2></div>
-          <span>ESCOLHA O SEU ESTILO</span>
-        </div>
-        <div class="chips">
-          <a class="chip selected" href="#produtos">Todos</a>
-          <a class="chip" href="#produtos">Mais vendidos</a>
-          <a class="chip" href="#produtos">Novidades</a>
-          <a class="chip" href="#produtos">Ofertas</a>
-          <a class="chip" href="#produtos">Acessórios</a>
-        </div>
+      <section class="category-row" id="categorias" aria-label="Categorias">
+        <a class="category-chip selected" href="#produtos">Todos</a>
+        <a class="category-chip" href="#produtos">Mais vendidos</a>
+        <a class="category-chip" href="#produtos">Novidades</a>
+        <a class="category-chip" href="#produtos">Ofertas</a>
       </section>
 
       <section class="products-section" id="produtos">
-        <div class="section-heading products-heading">
-          <div><p class="eyebrow">VITRINE AURA BELLA</p><h2>Produtos em destaque</h2></div>
-          <a class="see-all" href="#">Ver todos <span>↗</span></a>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">VITRINE</p>
+            <h2>Produtos em destaque</h2>
+          </div>
+          <span class="section-note">SELEÇÃO AURA BELLA</span>
         </div>
 
-        <div class="product-list">
-          <article class="product-card">
+        <div class="product-grid" id="product-grid">
+          <article class="product-card" data-product-name="Produto em destaque">
             <div class="product-visual visual-one">
               <span class="product-tag">DESTAQUE</span>
-              <div class="placeholder-art"><span>✧</span><small>IMAGEM DO PRODUTO</small></div>
-              <button class="favorite" aria-label="Adicionar aos favoritos">♡</button>
+              <div class="placeholder-art"><span class="art-icon">✧</span><small>IMAGEM DO PRODUTO</small></div>
+              <button class="favorite" type="button" aria-label="Adicionar aos favoritos">♡</button>
             </div>
             <div class="product-info">
               <p class="product-category">CATEGORIA</p>
               <h3>Nome do produto</h3>
-              <p class="description">Uma descrição breve para apresentar os detalhes e diferenciais deste produto.</p>
-              <p class="price">R$ 199,90</p>
-              <p class="installments">ou 3x de R$ 66,63 sem juros</p>
-              <button class="buy-button">Ver produto</button>
+              <p class="product-description">Uma descrição breve para apresentar os detalhes e diferenciais deste produto.</p>
+              <p class="price">R$ 189,90</p>
+              <a class="product-button" href="#compras">Ver produto</a>
             </div>
           </article>
 
-          <article class="product-card">
+          <article class="product-card" data-product-name="Novidade">
             <div class="product-visual visual-two">
               <span class="product-tag">NOVO</span>
-              <div class="placeholder-art"><span>◇</span><small>IMAGEM DO PRODUTO</small></div>
-              <button class="favorite" aria-label="Adicionar aos favoritos">♡</button>
+              <div class="placeholder-art"><span class="art-icon">◇</span><small>IMAGEM DO PRODUTO</small></div>
+              <button class="favorite" type="button" aria-label="Adicionar aos favoritos">♡</button>
             </div>
             <div class="product-info">
               <p class="product-category">CATEGORIA</p>
               <h3>Nome do produto</h3>
-              <p class="description">Uma descrição breve para apresentar os detalhes e diferenciais deste produto.</p>
+              <p class="product-description">Uma descrição breve para apresentar os detalhes e diferenciais deste produto.</p>
               <p class="price">R$ 249,90</p>
-              <p class="installments">ou 3x de R$ 83,30 sem juros</p>
-              <button class="buy-button">Ver produto</button>
+              <a class="product-button" href="#compras">Ver produto</a>
             </div>
           </article>
 
-          <article class="product-card">
+          <article class="product-card" data-product-name="Produto essencial">
             <div class="product-visual visual-three">
-              <div class="placeholder-art"><span>❋</span><small>IMAGEM DO PRODUTO</small></div>
-              <button class="favorite" aria-label="Adicionar aos favoritos">♡</button>
+              <div class="placeholder-art"><span class="art-icon">⌁</span><small>IMAGEM DO PRODUTO</small></div>
+              <button class="favorite" type="button" aria-label="Adicionar aos favoritos">♡</button>
             </div>
             <div class="product-info">
               <p class="product-category">CATEGORIA</p>
               <h3>Nome do produto</h3>
-              <p class="description">Uma descrição breve para apresentar os detalhes e diferenciais deste produto.</p>
+              <p class="product-description">Uma descrição breve para apresentar os detalhes e diferenciais deste produto.</p>
               <p class="price">R$ 89,90</p>
-              <p class="installments">ou 2x de R$ 44,95 sem juros</p>
-              <button class="buy-button">Ver produto</button>
+              <a class="product-button" href="#compras">Ver produto</a>
             </div>
           </article>
 
-          <article class="product-card">
+          <article class="product-card" data-product-name="Oferta especial">
             <div class="product-visual visual-four">
               <span class="product-tag">OFERTA</span>
-              <div class="placeholder-art"><span>✳</span><small>IMAGEM DO PRODUTO</small></div>
-              <button class="favorite" aria-label="Adicionar aos favoritos">♡</button>
+              <div class="placeholder-art"><span class="art-icon">✳</span><small>IMAGEM DO PRODUTO</small></div>
+              <button class="favorite" type="button" aria-label="Adicionar aos favoritos">♡</button>
             </div>
             <div class="product-info">
               <p class="product-category">CATEGORIA</p>
               <h3>Nome do produto</h3>
-              <p class="description">Uma descrição breve para apresentar os detalhes e diferenciais deste produto.</p>
+              <p class="product-description">Uma descrição breve para apresentar os detalhes e diferenciais deste produto.</p>
               <p class="price">R$ 129,90</p>
-              <p class="installments">ou 2x de R$ 64,95 sem juros</p>
-              <button class="buy-button">Ver produto</button>
+              <a class="product-button" href="#compras">Ver produto</a>
             </div>
           </article>
         </div>
+        <p class="empty-search" id="empty-search" hidden>Nenhum produto encontrado com esse nome.</p>
       </section>
 
-      <section class="wide-banner">
-        <div><p class="eyebrow">A SUA ESCOLHA</p><h2>Beleza nos detalhes.<br><em>Essência em você.</em></h2><p>Descubra a seleção Aura Bella.</p></div>
-        <span class="banner-symbol">✧</span>
+      <section class="shopping-note" id="compras">
+        <div>
+          <p class="eyebrow">SUA EXPERIÊNCIA</p>
+          <h2>Comprar com tranquilidade.</h2>
+          <p>Em breve, acompanhe seus pedidos e suas compras diretamente pela sua conta.</p>
+        </div>
+        <span class="note-mark" aria-hidden="true">AB</span>
       </section>
     </main>
 
     <footer>
-      <img src="aura-bella-logo.jpg" alt="Aura Bella">
+      <a class="footer-brand" href="#">AURA BELLA</a>
       <p>© 2026 Aura Bella. Todos os direitos reservados.</p>
+      <span>absolutamente você</span>
     </footer>
   </div>
 
-  <script>
-    const body = document.body;
-    const menuToggle = document.getElementById('menuToggle');
-    const sidebar = document.getElementById('sidebar');
-    const backdrop = document.getElementById('drawerBackdrop');
-    const closeDrawer = document.getElementById('closeDrawer');
-    const searchArea = document.getElementById('searchArea');
-    const searchToggle = document.getElementById('searchToggle');
-    const searchInput = document.getElementById('searchInput');
-    const searchForm = document.getElementById('searchForm');
+  <div class="modal-backdrop" id="auth-modal" hidden>
+    <section class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+      <button class="modal-close" type="button" data-modal-close aria-label="Fechar">×</button>
+      <p class="eyebrow">AURA BELLA / CONTA</p>
+      <h2 id="auth-title">Bem-vindo(a).</h2>
+      <p class="auth-intro" id="auth-intro">Entre para acessar sua conta.</p>
 
-    function setMenu(open) {
-      body.classList.toggle('menu-open', open);
-      menuToggle.setAttribute('aria-expanded', String(open));
-    }
-    menuToggle.addEventListener('click', () => setMenu(!body.classList.contains('menu-open')));
-    closeDrawer.addEventListener('click', () => setMenu(false));
-    backdrop.addEventListener('click', () => setMenu(false));
-    sidebar.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-auth-tab="login">Entrar</button>
+        <button type="button" class="auth-tab" data-auth-tab="signup">Cadastrar</button>
+      </div>
 
-    function updateScrollState() {
-      body.classList.toggle('scrolled', window.scrollY > 115);
-    }
-    window.addEventListener('scroll', updateScrollState, { passive: true });
-    updateScrollState();
+      <button class="google-button" id="google-auth" type="button">
+        <span class="google-g" aria-hidden="true">G</span>
+        Continuar com Google
+      </button>
+      <div class="or-divider"><span>ou</span></div>
 
-    searchToggle.addEventListener('click', () => {
-      if (body.classList.contains('scrolled')) {
-        body.classList.add('search-expanded');
-        searchArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        window.setTimeout(() => searchInput.focus(), 300);
-      } else {
-        searchInput.focus();
-      }
-    });
-    searchInput.addEventListener('blur', () => {
-      window.setTimeout(() => {
-        if (window.scrollY > 115 && !searchArea.contains(document.activeElement)) {
-          body.classList.remove('search-expanded');
-        }
-      }, 120);
-    });
-    searchForm.addEventListener('submit', event => {
-      event.preventDefault();
-      const term = searchInput.value.trim();
-      if (term) {
-        document.querySelectorAll('.product-card').forEach(card => {
-          card.hidden = !card.innerText.toLocaleLowerCase('pt-BR').includes(term.toLocaleLowerCase('pt-BR'));
-        });
-      }
-    });
-    document.querySelectorAll('[data-search]').forEach(button => {
-      button.addEventListener('click', () => {
-        searchInput.value = button.dataset.search;
-        searchInput.focus();
-      });
-    });
-    document.querySelectorAll('.favorite').forEach(button => {
-      button.addEventListener('click', () => {
-        button.classList.toggle('is-favorite');
-        button.textContent = button.classList.contains('is-favorite') ? '♥' : '♡';
-      });
-    });
-    document.querySelectorAll('.buy-button').forEach(button => {
-      button.addEventListener('click', () => {
-        button.textContent = 'Em breve';
-      });
-    });
-  </script>
+      <form id="email-auth-form">
+        <label for="auth-email">E-mail</label>
+        <input id="auth-email" name="email" type="email" autocomplete="email" placeholder="seuemail@exemplo.com" required>
+        <label for="auth-password">Senha</label>
+        <input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="6" placeholder="Mínimo de 6 caracteres" required>
+        <button class="auth-submit" id="auth-submit" type="submit">Entrar com e-mail</button>
+      </form>
+      <p class="auth-feedback" id="auth-feedback" role="status">A conexão com o Supabase será configurada na próxima etapa.</p>
+    </section>
+  </div>
+
+  <div class="modal-backdrop confirm-backdrop" id="logout-modal" hidden>
+    <section class="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="logout-title">
+      <div class="confirm-icon">!</div>
+      <h2 id="logout-title">Sair da sua conta?</h2>
+      <p>Tem certeza de que deseja sair da sua conta Aura Bella neste dispositivo?</p>
+      <div class="confirm-actions">
+        <button class="cancel-button" type="button" data-logout-cancel>Cancelar</button>
+        <button class="confirm-logout-button" id="logout-confirm" type="button">Sair da conta</button>
+      </div>
+    </section>
+  </div>
 </body>
 </html>
