@@ -1,7 +1,7 @@
 (() => {
   const accountToggle = document.getElementById('account-toggle');
   const accountPage = document.getElementById('account-page');
-  const storeMain = document.querySelector('body > .page-shell main');
+  const storeMain = document.querySelector('.page-shell > main');
   const storeFooter = document.querySelector('.store-footer');
   const authPanel = document.getElementById('account-auth-panel');
   const dashboard = document.getElementById('account-dashboard');
@@ -20,22 +20,31 @@
   let authMode = 'login';
   let currentUser = null;
 
+  function closeMobileMenu() {
+    if (!mobileNav || !mobileMenuToggle) return;
+    mobileNav.hidden = true;
+    mobileMenuToggle.setAttribute('aria-expanded', 'false');
+    mobileMenuToggle.setAttribute('aria-label', 'Abrir menu');
+    mobileMenuToggle.textContent = '☰';
+  }
+
   function showStore() {
-    accountPage.hidden = true;
-    storeMain.hidden = false;
-    storeFooter.hidden = false;
+    if (accountPage) accountPage.hidden = true;
+    if (storeMain) storeMain.hidden = false;
+    if (storeFooter) storeFooter.hidden = false;
     document.body.classList.remove('account-view');
+    closeMobileMenu();
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    updateFloatingSearch();
   }
 
   function showAccount() {
+    if (!accountPage || !storeMain) return;
     accountPage.hidden = false;
     storeMain.hidden = true;
-    storeFooter.hidden = true;
+    if (storeFooter) storeFooter.hidden = true;
     document.body.classList.add('account-view');
-    mobileNav.hidden = true;
-    mobileMenuToggle.setAttribute('aria-expanded', 'false');
-    mobileMenuToggle.textContent = '☰';
+    closeMobileMenu();
     window.scrollTo({ top: 0, behavior: 'instant' });
     renderAccount();
   }
@@ -47,7 +56,7 @@
     if (signedIn) {
       document.getElementById('dashboard-email').textContent = currentUser.email || '';
     } else {
-      document.getElementById('auth-email').focus({ preventScroll: true });
+      document.getElementById('auth-email')?.focus({ preventScroll: true });
     }
   }
 
@@ -124,7 +133,7 @@
   window.addEventListener('scroll', updateFloatingSearch, { passive: true });
   window.addEventListener('resize', updateFloatingSearch);
 
-  accountToggle.addEventListener('click', showAccount);
+  if (accountToggle) accountToggle.addEventListener('click', showAccount);
   document.querySelectorAll('[data-open-account]').forEach(button =>
     button.addEventListener('click', showAccount)
   );
@@ -175,18 +184,23 @@
     });
   });
 
-  mobileMenuToggle.addEventListener('click', () => {
-    const open = mobileNav.hidden;
-    mobileNav.hidden = !open;
-    mobileMenuToggle.setAttribute('aria-expanded', String(open));
-    mobileMenuToggle.textContent = open ? '×' : '☰';
-  });
+  if (mobileMenuToggle && mobileNav) {
+    mobileMenuToggle.addEventListener('click', () => {
+      const open = mobileNav.hidden;
+      mobileNav.hidden = !open;
+      mobileMenuToggle.setAttribute('aria-expanded', String(open));
+      mobileMenuToggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+      mobileMenuToggle.textContent = open ? '×' : '☰';
+    });
 
-  mobileNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-    mobileNav.hidden = true;
-    mobileMenuToggle.setAttribute('aria-expanded', 'false');
-    mobileMenuToggle.textContent = '☰';
-  }));
+    mobileNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', closeMobileMenu);
+    });
+
+    mobileNav.querySelectorAll('[data-open-account]').forEach(button => {
+      button.addEventListener('click', showAccount);
+    });
+  }
 
   document.querySelectorAll('.favorite').forEach(button => {
     button.addEventListener('click', () => {
