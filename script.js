@@ -1,4 +1,8 @@
 (() => {
+  // Configuração pública do Supabase. Nunca coloque aqui service_role ou secret.
+  const SUPABASE_URL = 'https://tynuvrdhmjayyprjaafa.supabase.co';
+  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_SaQ14_wysZTcDHkcgk5nXA_6MWKLSZk';
+
   const intro = document.getElementById('store-intro');
   const accountToggle = document.getElementById('account-toggle');
   const accountPage = document.getElementById('account-page');
@@ -20,6 +24,15 @@
   const searchSubmit = document.getElementById('search-submit');
   let authMode = 'login';
   let currentUser = null;
+  let supabaseClient = null;
+
+  // Inicializa o cliente somente depois que a biblioteca Supabase carregar.
+  if (window.supabase?.createClient) {
+    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+    window.auraBellaSupabase = supabaseClient;
+  } else {
+    console.error('A biblioteca do Supabase não carregou. Confira sua conexão com a internet.');
+  }
 
   function closeMobileMenu() {
     if (!mobileNav || !mobileMenuToggle) return;
@@ -71,7 +84,7 @@
       : 'Entre para acessar sua conta.';
     authSubmit.textContent = signup ? 'Criar conta com e-mail' : 'Entrar com e-mail';
     authPassword.autocomplete = signup ? 'new-password' : 'current-password';
-    authFeedback.textContent = 'O acesso será ativado quando a autenticação for conectada.';
+    authFeedback.textContent = '';
   }
 
   function updateAccountState(user) {
@@ -149,18 +162,70 @@
     });
   });
 
-  document.getElementById('google-auth').addEventListener('click', () => {
-    authFeedback.textContent = 'O acesso com Google será ativado quando o provedor Google for conectado.';
+  function setAuthFeedback(message, isError = false) {
+    authFeedback.textContent = message;
+    authFeedback.classList.toggle('is-error', isError);
+  }
+
+  function getRedirectUrl() {
+    // Preserva o caminho do site (inclusive GitHub Pages) após o retorno do Google.
+    return window.location.origin + window.location.pathname;
+  }
+
+  document.getElementById('google-auth').addEventListener('click', async () => {
+    if (!supabaseClient) {
+      setAuthFeedback('Não foi possível carregar a conexão com o Supabase. Atualize a página e tente novamente.', true);
+      return;
+    }
+    setAuthFeedback('Abrindo o acesso com Google...');
+    const { error } = await supabaseClient.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: getRedirectUrl() }
+    });
+    if (error) setAuthFeedback('Erro ao iniciar o Google: ' + error.message, true);
   });
 
-  authForm.addEventListener('submit', event => {
+  authForm.addEventListener('submit', async event => {
     event.preventDefault();
-    authFeedback.textContent = 'A tela está preparada. Para ativar o login e o cadastro, precisamos conectar a autenticação.';
+    if (!supabaseClient) {
+      setAuthFeedback('Não foi possível carregar a conexão com o Supabase. Atualize a página e tente novamente.', true);
+      return;
+    }
+
+    const email = document.getElementById('auth-email').value.trim();
+    const password = authPassword.value;
+    const submitButton = authSubmit;
+    submitButton.disabled = true;
+    setAuthFeedback(authMode === 'signup' ? 'Criando sua conta...' : 'Verificando seus dados...');
+
+    try {
+      if (authMode === 'signup') {
+        const { data, error } = await supabaseClient.auth.signUp({
+          email,
+          password,
+          options: { emailRedirectTo: getRedirectUrl() }
+        });
+        if (error) throw error;
+        if (data.session) {
+          setAuthFeedback('Conta criada! Você já está conectado.');
+        } else {
+          setAuthFeedback('Cadastro iniciado! Confira seu e-mail para confirmar a conta antes de entrar.');
+        }
+      } else {
+        const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        setAuthFeedback('Login realizado com sucesso!');
+      }
+    } catch (error) {
+      setAuthFeedback(error.message || 'Não foi possível concluir a autenticação.', true);
+    } finally {
+      submitButton.disabled = false;
+    }
   });
 
   document.getElementById('logout-confirm').addEventListener('click', async () => {
-    if (window.auraBellaSupabase?.auth) {
-      const { error } = await window.auraBellaSupabase.auth.signOut();
+    if (supabaseClient) {
+      const { error } = await supabaseClient.auth.signOut();
       if (error) {
         document.getElementById('dashboard-feedback').textContent = error.message;
         return;
@@ -169,7 +234,18 @@
     updateAccountState(null);
     authMode = 'login';
     updateAuthMode();
+    showAccount();
   });
+
+  if (supabaseClient) {
+    supabaseClient.auth.onAuthStateChange((_event, session) => {
+      updateAccountState(session?.user || null);
+    });
+    supabaseClient.auth.getSession().then(({ data, error }) => {
+      if (error) console.error('Não foi possível recuperar a sessão:', error.message);
+      updateAccountState(data?.session?.user || null);
+    });
+  }
 
   document.querySelectorAll('[data-account-section]').forEach(button => {
     button.addEventListener('click', () => {
