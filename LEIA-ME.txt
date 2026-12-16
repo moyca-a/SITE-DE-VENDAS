@@ -1,0 +1,27 @@
+AURA BELLA - ATUALIZAÇÃO
+
+Arquivos:
+- index.html
+- style.css
+- script.js
+- supabase-setup.sql
+
+O que foi incluído:
+- Tema claro/escuro persistente. O tema escuro altera os fundos e superfícies, mantendo o dourado da marca.
+- Controles de tamanho de texto (85% a 125%), restaurar padrão e reduzir animações.
+- Pedido de permissão para notificações do navegador. Notificações push automáticas com o site fechado ainda exigem service worker e backend de push.
+- Painel administrativo para cadastrar, editar e excluir produtos, com imagem, preço, descrição, categoria, estoque e destaque.
+- Catálogo público carrega produtos ativos do Supabase.
+
+CONFIGURAÇÃO NECESSÁRIA NO SUPABASE:
+1. Abra SQL Editor e execute o arquivo supabase-setup.sql.
+2. Seu pai precisa entrar uma vez no site usando a conta Google dele.
+3. No SQL do arquivo, substitua EMAIL_GOOGLE_DO_SEU_PAI pelo e-mail Google dele, remova os comentários das linhas do UPDATE e execute.
+4. Seu pai deve sair e entrar novamente. A opção Painel administrativo aparecerá na conta dele.
+5. Para qualquer usuário comum, o painel fica oculto e as políticas RLS bloqueiam operações administrativas.
+
+IMPORTANTE:
+- Não coloque chave service_role no HTML/JS.
+- O arquivo aura-bella-logo.jpg deve permanecer na mesma pasta dos três arquivos do site.
+- Se ainda não houver produtos no banco, a vitrine mostra os produtos de demonstração existentes até a primeira carga bem-sucedida do catálogo. Depois de cadastrar, a vitrine passa a usar o catálogo do Supabase.
+- As notificações ativadas aqui significam permissão do navegador; não significa push automático com o site fechado.

@@ -151,24 +151,12 @@
     <section class="account-auth-panel" id="account-auth-panel">
       <p class="eyebrow">AURA BELLA / CONTA</p>
       <h1 id="auth-title">Bem-vindo(a).</h1>
-      <p class="auth-intro" id="auth-intro">Entre para acessar sua conta.</p>
-      <div class="auth-tabs">
-        <button type="button" class="auth-tab active" data-auth-tab="login">Entrar</button>
-        <button type="button" class="auth-tab" data-auth-tab="signup">Cadastrar</button>
-      </div>
+      <p class="auth-intro" id="auth-intro">Entre com sua conta Google para acessar sua conta Aura Bella.</p>
       <button class="google-button" id="google-auth" type="button">
         <span class="google-g" aria-hidden="true"><span>G</span></span>
         Continuar com Google
       </button>
-      <div class="or-divider"><span>ou</span></div>
-      <form id="email-auth-form">
-        <label for="auth-email">E-mail</label>
-        <input id="auth-email" name="email" type="email" autocomplete="email" placeholder="seuemail@exemplo.com" required>
-        <label for="auth-password">Senha</label>
-        <input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="6" placeholder="Mínimo de 6 caracteres" required>
-        <button class="auth-submit" id="auth-submit" type="submit">Entrar com e-mail</button>
-      </form>
-      <p class="auth-feedback" id="auth-feedback" role="status">O acesso será ativado quando a autenticação for conectada.</p>
+      <p class="auth-feedback" id="auth-feedback" role="status" aria-live="polite">Acesse sua conta de forma rápida e segura com o Google.</p>
     </section>
     <section class="account-dashboard" id="account-dashboard" hidden>
       <p class="eyebrow">AURA BELLA / MINHA CONTA</p>
@@ -190,7 +178,56 @@
           <span><strong>Configurações</strong><small>Gerencie os dados da sua conta.</small></span>
           <span class="option-arrow">→</span>
         </button>
+
+        <button class="account-option admin-entry" id="admin-entry" type="button" data-account-section="admin" hidden>
+          <span class="account-option-icon">✦</span>
+          <span><strong>Painel administrativo</strong><small>Gerencie os produtos da Aura Bella.</small></span>
+          <span class="option-arrow">→</span>
+        </button>
       </div>
+
+      <section class="account-subpanel" id="settings-panel" hidden>
+        <div class="subpanel-heading"><div><p class="eyebrow">PREFERÊNCIAS</p><h2>Configurações</h2></div><button class="text-back" type="button" data-dashboard-back>← Minha conta</button></div>
+        <div class="settings-group">
+          <h3>Aparência</h3>
+          <div class="setting-row"><div><strong>Tema escuro</strong><small>Troca apenas os fundos claros por tons escuros.</small></div><label class="switch"><input type="checkbox" id="theme-toggle"><span></span></label></div>
+          <div class="setting-row"><div><strong>Reduzir animações</strong><small>Deixa os movimentos da loja mais discretos.</small></div><label class="switch"><input type="checkbox" id="motion-toggle"><span></span></label></div>
+        </div>
+        <div class="settings-group">
+          <h3>Acessibilidade</h3>
+          <div class="setting-row"><div><strong>Tamanho do texto</strong><small id="font-size-label">Padrão</small></div><div class="font-actions"><button type="button" id="font-decrease" aria-label="Diminuir fonte">A−</button><button type="button" id="font-reset">Padrão</button><button type="button" id="font-increase" aria-label="Aumentar fonte">A+</button></div></div>
+        </div>
+        <div class="settings-group">
+          <h3>Notificações</h3>
+          <div class="setting-row"><div><strong>Notificações do navegador</strong><small id="notification-status">Avisos quando o navegador permitir.</small></div><button class="small-action" type="button" id="notification-toggle">Ativar</button></div>
+        </div>
+        <p class="settings-feedback" id="settings-feedback" role="status" aria-live="polite"></p>
+        <button class="secondary-action" type="button" id="settings-reset">Restaurar configurações padrão</button>
+      </section>
+
+      <section class="account-subpanel admin-panel" id="admin-panel" hidden>
+        <div class="subpanel-heading"><div><p class="eyebrow">AURA BELLA / ADMINISTRAÇÃO</p><h2>Painel da loja</h2></div><button class="text-back" type="button" data-dashboard-back>← Minha conta</button></div>
+        <p class="admin-intro">Cadastre e gerencie os produtos que aparecem na vitrine.</p>
+        <form id="product-admin-form" class="admin-form">
+          <input type="hidden" id="admin-product-id">
+          <label>Nome do produto<input id="admin-product-name" required maxlength="100" placeholder="Ex.: Kit Siàge"></label>
+          <label>Descrição<textarea id="admin-product-description" rows="3" maxlength="700" placeholder="Detalhes do produto"></textarea></label>
+          <div class="admin-form-grid">
+            <label>Preço (R$)<input id="admin-product-price" type="number" min="0.01" step="0.01" required placeholder="99,90"></label>
+            <label>Estoque<input id="admin-product-stock" type="number" min="0" step="1" value="0" required></label>
+          </div>
+          <div class="admin-form-grid">
+            <label>Categoria<input id="admin-product-category" maxlength="60" placeholder="Perfumaria"></label>
+            <label>Imagem do produto<input id="admin-product-image" type="file" accept="image/*"></label>
+          </div>
+          <label class="admin-check"><input id="admin-product-featured" type="checkbox"> Destacar na vitrine</label>
+          <div class="admin-form-actions"><button class="primary-action" type="submit" id="admin-save-product">Salvar produto</button><button class="secondary-action" type="button" id="admin-cancel-edit" hidden>Cancelar edição</button></div>
+          <p class="settings-feedback" id="admin-feedback" role="status" aria-live="polite"></p>
+        </form>
+        <div class="admin-products-heading"><h3>Produtos cadastrados</h3><button class="small-action" type="button" id="admin-refresh">Atualizar</button></div>
+        <div id="admin-products-list" class="admin-products-list"><p>Carregando produtos...</p></div>
+      </section>
+
       <p class="dashboard-feedback" id="dashboard-feedback" role="status"></p>
       <button class="dashboard-logout" id="logout-confirm" type="button">Sair da conta</button>
     </section>
