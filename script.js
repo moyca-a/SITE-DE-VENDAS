@@ -76,6 +76,8 @@
 
   function applySettings() {
     document.body.dataset.theme = settings.theme;
+    document.documentElement.dataset.savedTheme = settings.theme;
+    if (intro) intro.style.backgroundColor = settings.theme === 'dark' ? '#111111' : '#fffefa';
     document.documentElement.style.setProperty('--font-scale', String(settings.fontScale));
     document.body.classList.toggle('reduce-motion', Boolean(settings.reduceMotion));
     const themeToggle = document.getElementById('theme-toggle');

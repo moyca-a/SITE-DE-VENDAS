@@ -22,6 +22,14 @@ CONFIGURAÇÃO NECESSÁRIA NO SUPABASE:
 
 IMPORTANTE:
 - Não coloque chave service_role no HTML/JS.
-- O arquivo aura-bella-logo.jpg deve permanecer na mesma pasta dos três arquivos do site.
+- O arquivo aura-bella-logo.jpg deve permanecer na mesma pasta dos três arquivos do site. A logo aparece somente na intro de abertura.
 - Se ainda não houver produtos no banco, a vitrine mostra os produtos de demonstração existentes até a primeira carga bem-sucedida do catálogo. Depois de cadastrar, a vitrine passa a usar o catálogo do Supabase.
 - As notificações ativadas aqui significam permissão do navegador; não significa push automático com o site fechado.
+
+
+AJUSTES DESTA VERSÃO:
+- Removida a logo do cabeçalho da loja e do topo da página Minha Conta; ela permanece somente na intro.
+- Corrigido o layout dos cartões de produto para impedir que a área da imagem avance sobre os textos.
+- O tema escolhido é salvo no navegador e reaplicado ao voltar ao site.
+- A intro acompanha o tema salvo: fundo claro no modo claro e fundo escuro no modo escuro.
+- O painel administrativo já está incluído. Para aparecer na conta do seu pai, conclua os passos de configuração do Supabase acima. O acesso é validado pelo papel admin no app_metadata e também protegido pelas políticas RLS do banco.

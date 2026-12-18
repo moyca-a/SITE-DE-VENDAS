@@ -9,6 +9,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <script>
+    try {
+      const saved = JSON.parse(localStorage.getItem('auraBellaSettings') || '{}');
+      if (saved.theme === 'dark') document.documentElement.dataset.savedTheme = 'dark';
+    } catch (_) {}
+  </script>
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="script.js" defer></script>
@@ -19,10 +25,6 @@
   </div>
   <div class="page-shell">
     <header class="topbar">
-      <a class="brand" href="#" aria-label="Aura Bella, página inicial">
-        <img src="aura-bella-logo.jpg" alt="Aura Bella, absolutamente você">
-      </a>
-
       <nav class="main-nav" aria-label="Navegação principal">
         <a class="nav-link active" href="#" data-store-home>Início</a>
       </nav>
@@ -144,9 +146,7 @@
   <main class="account-page" id="account-page" hidden>
     <div class="account-page-top">
       <button class="back-to-store" id="back-to-store" type="button">← Voltar à loja</button>
-      <a class="account-page-brand" href="#" data-store-home>
-        <img src="aura-bella-logo.jpg" alt="Aura Bella, absolutamente você">
-      </a>
+
     </div>
     <section class="account-auth-panel" id="account-auth-panel">
       <p class="eyebrow">AURA BELLA / CONTA</p>
